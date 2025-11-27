@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>San Jacinto National High School · SHS Enrollment</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="constellation"></canvas>
+    <div class="page">
+      <header class="hero">
+        <div class="hero__content">
+          <p class="eyebrow">SY 2025 · San Jacinto National High School</p>
+          <h1>Senior High enrollment built for future-ready learners.</h1>
+          <p class="lede">
+            Secure your Grade 11 or 12 slot in minutes, get curated strand
+            guidance, and receive instant confirmation from the SHS registrar.
+          </p>
+          <div class="hero__stats">
+            <div>
+              <p class="stat__value">2.3K</p>
+              <p class="stat__label">SHS scholars served</p>
+            </div>
+            <div>
+              <p class="stat__value">98%</p>
+              <p class="stat__label">On-time processing</p>
+            </div>
+            <div>
+              <p class="stat__value">24h</p>
+              <p class="stat__label">Advisor response</p>
+            </div>
+          </div>
+        </div>
+        <div class="hero__card" id="floating-card">
+          <p>Priority Strand</p>
+          <h3>STEM · Health Sciences</h3>
+          <div class="progress">
+            <div class="progress__fill"></div>
+          </div>
+          <p class="progress__label">82% seats filled</p>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="form-panel">
+          <div class="panel__header panel__header--stack">
+            <div>
+              <p class="eyebrow">Enrollment form</p>
+              <h2>Tell us about you</h2>
+            </div>
+            <div class="step-cluster">
+              <div class="step-indicator" id="step-indicator">Step 1 of 3</div>
+              <div class="progress-meter">
+                <div class="progress-meter__track">
+                  <div class="progress-meter__fill" id="progress-fill"></div>
+                </div>
+                <p id="progress-label">0% complete</p>
+              </div>
+            </div>
+          </div>
+
+          <form id="enrollment-form">
+            <div class="input-group">
+              <label for="fullName">Full name</label>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                placeholder="Alex Morgan"
+                required
+              />
+            </div>
+
+            <div class="input-grid">
+              <div class="input-group">
+                <label for="email">Email address</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="you@nova.ac"
+                  required
+                />
+              </div>
+              <div class="input-group">
+                <label for="phone">Phone number</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="+1 555 293 8800"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="input-grid">
+              <div class="input-group">
+                <label for="gradeLevel">Grade level</label>
+                <select id="gradeLevel" name="gradeLevel" required>
+                  <option value="">Choose...</option>
+                  <option value="Grade 11">Grade 11</option>
+                  <option value="Grade 12">Grade 12</option>
+                </select>
+              </div>
+              <div class="input-group">
+                <label for="program">Preferred strand</label>
+                <select id="program" name="program" required>
+                  <option value="">Choose...</option>
+                  <option value="stem">STEM (Science, Tech, Engineering, Math)</option>
+                  <option value="humss">HUMSS (Humanities & Social Sciences)</option>
+                  <option value="abm">ABM (Accountancy, Business & Management)</option>
+                  <option value="tvl">TVL (Tech-Voc Livelihood)</option>
+                  <option value="arts">Arts & Design</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="input-grid">
+              <div class="input-group">
+                <label for="experience">Years of experience</label>
+                <input
+                  type="number"
+                  id="experience"
+                  name="experience"
+                  min="0"
+                  max="40"
+                  placeholder="4"
+                  required
+                />
+              </div>
+              <div class="input-group">
+                <label for="startDate">Preferred start date</label>
+                <input type="date" id="startDate" name="startDate" required />
+              </div>
+            </div>
+
+            <div class="requirements-grid">
+              <article class="requirement-card">
+                <div>
+                  <p class="eyebrow">Requirement 1</p>
+                  <h3>Report card</h3>
+                  <p class="text-muted">Upload your latest Form 138 (PDF/JPG/PNG).</p>
+                </div>
+                <label class="upload-label">
+                  <input
+                    type="file"
+                    class="requirement-input"
+                    id="reportCard"
+                    name="reportCard"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    required
+                  />
+                  <span>Attach file</span>
+                </label>
+              </article>
+              <article class="requirement-card">
+                <div>
+                  <p class="eyebrow">Requirement 2</p>
+                  <h3>Birth certificate</h3>
+                  <p class="text-muted">PSA or NSO copy (PDF/JPG/PNG).</p>
+                </div>
+                <label class="upload-label">
+                  <input
+                    type="file"
+                    class="requirement-input"
+                    id="birthCertificate"
+                    name="birthCertificate"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                    required
+                  />
+                  <span>Attach file</span>
+                </label>
+              </article>
+            </div>
+
+            <div class="input-group">
+              <label for="goal">Tell us about your SHS goals</label>
+              <textarea
+                id="goal"
+                name="goal"
+                rows="3"
+                placeholder="Share your track interests, competitions, or college goals..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="cta-row">
+              <button type="button" class="ghost-btn" id="preview-button">
+                Preview enrollment
+              </button>
+              <button type="submit" class="primary-btn">
+                Submit enrollment
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel insights-panel">
+          <div class="panel__header">
+            <div>
+              <p class="eyebrow">Real-time preview</p>
+              <h2>Your SHS enrollment digest</h2>
+            </div>
+            <div class="badge badge--pulse">Live</div>
+          </div>
+          <div id="preview-card" class="preview-card empty">
+            <p>Fill out the form to see your personalized summary.</p>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </section>
+      </main>
+
+      <section class="panel strand-panel">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Strand spotlight</p>
+            <h2>Compare SHS pathways</h2>
+          </div>
+          <div class="badge badge--pulse">Auto-updated</div>
+        </div>
+        <div class="strand-grid" id="strand-grid">
+          <article class="strand-card" data-strand="stem">
+            <header>
+              <p class="eyebrow">STEM</p>
+              <h3>Science & Innovation</h3>
+            </header>
+            <ul>
+              <li>82% seats filled · morning blocks</li>
+              <li>Lab immersion & robotics kits</li>
+              <li>Great for engineering & health tracks</li>
+            </ul>
+          </article>
+          <article class="strand-card" data-strand="humss">
+            <header>
+              <p class="eyebrow">HUMSS</p>
+              <h3>Stories & Society</h3>
+            </header>
+            <ul>
+              <li>71% seats filled · flexible shifts</li>
+              <li>Community immersion + debate club</li>
+              <li>Ideal for law, education, media</li>
+            </ul>
+          </article>
+          <article class="strand-card" data-strand="abm">
+            <header>
+              <p class="eyebrow">ABM</p>
+              <h3>Business Builders</h3>
+            </header>
+            <ul>
+              <li>64% seats filled · afternoon focus</li>
+              <li>Startup incubator & campus market days</li>
+              <li>Perfect for commerce & entrepreneurship</li>
+            </ul>
+          </article>
+          <article class="strand-card" data-strand="tvl">
+            <header>
+              <p class="eyebrow">TVL</p>
+              <h3>Hands-on Mastery</h3>
+            </header>
+            <ul>
+              <li>58% seats filled · dual NCII tracks</li>
+              <li>Industry mentors & paid immersions</li>
+              <li>Suited for culinary, ICT, trades</li>
+            </ul>
+          </article>
+          <article class="strand-card" data-strand="arts">
+            <header>
+              <p class="eyebrow">Arts & Design</p>
+              <h3>Creative Futures</h3>
+            </header>
+            <ul>
+              <li>69% seats filled · studio access</li>
+              <li>Portfolio labs + stage productions</li>
+              <li>Great for multimedia & performing arts</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="success-overlay" id="success-overlay" hidden>
+        <div class="success-card">
+          <div class="success-icon">✓</div>
+          <h3>Enrollment locked in</h3>
+          <p>
+            We’ve sent a confirmation to your inbox straight from the San Jacinto
+            NHS SHS office. Your documents are queued for registrar review—expect
+            a decision soon.
+          </p>
+          <button class="ghost-btn" id="close-success">Go back</button>
+        </div>
+      </section>
+
+      <section class="panel contact-panel">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Need clarification?</p>
+            <h2>Message the SHS registrar</h2>
+          </div>
+          <div class="badge">Direct email</div>
+        </div>
+        <form id="contact-form" class="contact-form">
+          <div class="input-grid">
+            <div class="input-group">
+              <label for="contactName">Your name</label>
+              <input
+                type="text"
+                id="contactName"
+                name="contactName"
+                placeholder="Juan Dela Cruz"
+                required
+              />
+            </div>
+            <div class="input-group">
+              <label for="contactEmail">Your email</label>
+              <input
+                type="email"
+                id="contactEmail"
+                name="contactEmail"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="contactMessage">Message</label>
+            <textarea
+              id="contactMessage"
+              name="contactMessage"
+              rows="3"
+              placeholder="Ask about strands, schedules, requirements..."
+              required
+            ></textarea>
+          </div>
+          <div class="contact-actions">
+            <p class="contact-note">
+              Your message will be drafted to justinerhiz35@gmail.com for quick response.
+            </p>
+            <button class="primary-btn" type="submit">Send message</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel admin-panel">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Registrar view</p>
+            <h2>Review submissions</h2>
+          </div>
+          <div class="badge">Internal</div>
+        </div>
+        <p class="text-muted">
+          This panel mirrors what the San Jacinto NHS registrar sees. Each submission waits
+          for an accept or decline decision.
+        </p>
+        <div id="admin-empty" class="admin-empty">No submissions yet.</div>
+        <div id="admin-list" class="admin-list"></div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
